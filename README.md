@@ -1,42 +1,88 @@
-Author: Byrth
+# STFUmod
 
-Version: 3.21
+**Battlemod, but with more control.**
 
-Date: 20/9/15
+STFUmod is a modified version of [Battlemod](https://github.com/Windower/Lua/tree/dev/addons/battlemod) for Final Fantasy XI, expanding its original chat-log customisation with additional filters and job-specific presets.
 
-Battlemod, packet version
+The goal is simple: keep the functionality that makes Battlemod useful, while giving players more control over what they see and how their battle log behaves depending on their current job.
 
-Abbreviation: //bm
+## Features
 
-Commands:
+### Battlemod functionality
 
-Toggles:  
-* simplify - Condenses battle text using custom messages (Default: True)
-* condensetargets - Collapse similar messages with multiple targets (Default: True)
-    * targetnumber - Toggle condensed target number display (Default: True)
-    * condensetargetname - Toggle target name condensation (Default: False)
-    * oxford - Toggle use of oxford comma (Default: True)
-    * commamode - Toggle comma-only mode (Default: False)
-* condensedamage - Collapses similar damage messages with the same target (Default: True)
-    * swingnumber - Toggle condensed damage number display (Default: True)
-    * sumdamage - Sums condensed damage if true, comma-separated if false (Default: True)
-    * condensecrits - Condenses critical hits and normal hits together (Default: False)
-* cancelmulti - Cancels multiple consecutive identical lines (Default: True)
-* showonernames - Shows the name of the owner on pet messages (Default: False)
-* crafting - Toggle early display of crafting results (Default: True)
+STFUmod builds upon Battlemod's existing battle-log improvements, including:
 
-Utilities:  
-* colortest - Shows the 509 possible colors for use with the settings file
-* reload - Reloads the settings file
-* unload - unloads Battlemod
-* help - shows a menu of these commands in game
+- Simplified and condensed combat messages.
+- Reduced repetitive battle-log spam.
+- Condensed damage messages.
+- Customisable message colours.
+- Configurable chat filtering.
+- Improved readability during busy combat encounters.
 
-Purpose: To allow chat log customization.
+### Additional filters
 
-Settings Files:  
-The settings files for battlemod are composed of 3 to 25 xml files (depending on how much you like unique filters). XML files can be opened with Notepad, edited, and saved safely. If you are going to "Save As..." an xml from Notepad, be sure to change "Text Documents (.txt)" to "All Files" file type and make sure the file ends in ".xml"  
+STFUmod expands the filtering options available through Battlemod.
 
-* data/settings.xml         - contains basic flags that control the features of the program.  
-* data/colors.xml           - contains all the color codes relevant to the program, which can be adjusted using colors from the colortext command.  
-* filters/filters.xml       - contains the chat filter settings and is explained more thoroughly therein.  
-* filters/filters-<job>.xml - Several examples are provided, but these are specific filter files that will load for your individual jobs. You can use this to, for instance, make sure your healing jobs can always see damage taken (by unfiltering the <monsters></monsters> section or make sure your zerg jobs don't have to see the entire alliance's damage spam. The filter file is organized by actor, so if you wanted to filter by target you would have to go through each class of actor and change the setting that affected the given target.  
+The intention is to give players greater control over which combat messages are displayed and which are filtered out.
+
+Rather than applying one universal set of filters to every situation, filtering can be customised to suit different jobs and playstyles.
+
+### Job-specific presets
+
+Different jobs have different priorities.
+
+A damage dealer may want to reduce unnecessary combat spam, while a healer may need to retain information about damage taken, status effects and other combat events.
+
+STFUmod introduces job-specific presets to accommodate these differences.
+
+This allows filtering configurations to be tailored to the role being played, rather than relying entirely on one global configuration.
+
+Presets provide a starting point that can be customised to individual preferences.
+
+## Installation
+
+1. Download or clone the repository.
+2. Place the STFUmod folder in your Windower `addons` directory.
+3. Ensure the addon directory structure is preserved.
+4. Load STFUmod through Windower.
+
+Once installed, configure the addon using its supplied settings and filter files.
+
+## Configuration
+
+STFUmod is designed to be configurable.
+
+The supplied configuration files allow players to customise their battle-log experience rather than being locked into a single preset.
+
+When modifying configuration files:
+
+- Keep a backup of your original settings.
+- Make small changes and test them in-game.
+- Use the supplied presets as a starting point.
+- Adjust filters to suit your job and personal preferences.
+
+Job-specific configurations are intended to make switching between jobs less cumbersome while retaining the ability to customise individual setups.
+
+## Compatibility
+
+- **Game:** Final Fantasy XI
+- **Loader:** Windower 4
+- **Base addon:** Battlemod
+
+STFUmod is a modified Battlemod implementation. It is intended for use within the Windower addon environment.
+
+## Credits
+
+STFUmod is based on Battlemod, originally developed by Byrth.
+
+Thanks to the original Battlemod contributors for creating the foundation this project builds upon.
+
+Additional modifications, filters and job presets are maintained as part of STFUmod.
+
+## Project
+
+Repository: https://github.com/pochte/stfumod
+
+---
+
+*STFUmod — Because sometimes the battle log needs to know when to shut up.*
