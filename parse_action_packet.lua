@@ -296,7 +296,10 @@ function parse_action_packet(act)
                     m.simp_name = '(Too Far)'
                 end
                 local msg,numb = simplify_message(m.message), ''
-                if not color_arr[act.actor.owner or act.actor.type] then windower.add_to_chat(123,'STFUmod error, missing filter:'..tostring(act.actor.owner)..' '..tostring(act.actor.type)) end
+                local color_key = act.actor.owner or act.actor.type
+                if debugging and color_key and not color_arr[color_key] then
+                    windower.add_to_chat(123,'STFUmod error, missing filter: '..tostring(act.actor.owner)..' '..tostring(act.actor.type))
+                end
                 if m.fields.status then numb = m.status else numb = pref_suf((m.message == 674 and m.add_effect_param or m.cparam or m.param),m.message,act.actor.damage,col) end
     
                 if msg and m.message == 70 and not simplify then -- fix pronoun on parry

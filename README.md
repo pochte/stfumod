@@ -2,82 +2,46 @@
 
 **Battlemod, but with more control.**
 
-STFUmod is a modified version of [Battlemod](https://github.com/Windower/Lua/tree/dev/addons/battlemod) for Final Fantasy XI, expanding its original chat-log customisation with additional filters and job-specific presets.
+STFUmod is a mod of Windower 4's official **Battlemod** addon for *Final Fantasy XI*, built to silence chat noise, surface the alerts that actually matter, and keep per-job filter presets.
 
-The goal is simple: keep the functionality that makes Battlemod useful, while giving players more control over what they see and how their battle log behaves depending on their current job.
+## What's Different from Original Battlemod
 
-## Features
+- **Commands & branding:** Uses `//stfu` and `//stfumod` (and `@lua u stfumod` on unload) instead of `bm`/`battlemod`, and prints `STFUmod` filter-load notices.
+- **Party debuff alerts (`0x076`):** Reads the incoming party status-icon packet and prints `[DEBUFF] <Name>: <Buffs>` in chat when playing **WHM**, **SCH**, **RDM**, or **GEO** (resetting tracked state on zone change).
+- **WS miss callout:** Prints a loud alert in chat whenever your own weaponskill misses (message `188`), regardless of filters.
+- **Quick Draw feedback:** Reports landed, no-effect, or missed shots for your own Quick Draw abilities (IDs `125`–`132`).
+- **Other people's Trust gagging:** `check_filter` drops actions from Trusts that aren't yours (checked via party leadership in `is_other_trust`).
+- **Skillchain & WS filter overrides:** `check_filter` and `parse_action_packet` support `show_sc` (keeping skillchains visible even when a category is filtered, such as alliance skillchains in `data/filters/filters.xml`) and `show_ws` (keeping weaponskills/monster TP moves visible when damage is filtered).
+- **Job-specific filter presets:** Ships `data/filters/filters.xml` plus per-job overrides (`BLM`, `BLU`, `BRD`, `BST`, `COR`, `DNC`, `DRG`, `DRK`, `GEO`, `MNK`, `NIN`, `PLD`, `PUP`, `RDM`, `RNG`, `RUN`, `SAM`, `SCH`, `SMN`, `THF`, `WAR`, `WHM`).
+- **Extra `battlemod.lua` copy:** The repository currently includes an unmodified `battlemod.lua` alongside `stfumod.lua` (check whether you want to keep it or remove it to avoid confusion).
 
-### Battlemod functionality
+## Commands
 
-STFUmod builds upon Battlemod's existing battle-log improvements, including:
+All Battlemod toggles and utilities work under `//stfu` / `//stfumod`:
 
-- Simplified and condensed combat messages.
-- Reduced repetitive battle-log spam.
-- Condensed damage messages.
-- Customisable message colours.
-- Configurable chat filtering.
-- Improved readability during busy combat encounters.
-
-### Additional filters
-
-STFUmod expands the filtering options available through Battlemod.
-
-The intention is to give players greater control over which combat messages are displayed and which are filtered out.
-
-Rather than applying one universal set of filters to every situation, filtering can be customised to suit different jobs and playstyles.
-
-### Job-specific presets
-
-Different jobs have different priorities.
-
-A damage dealer may want to reduce unnecessary combat spam, while a healer may need to retain information about damage taken, status effects and other combat events.
-
-STFUmod introduces job-specific presets to accommodate these differences.
-
-This allows filtering configurations to be tailored to the role being played, rather than relying entirely on one global configuration.
-
-Presets provide a starting point that can be customised to individual preferences.
+- **Toggles:** `simplify`, `condensetargets` (`targetnumber`, `condensetargetname`, `oxford`, `commamode`), `condensedamage` (`swingnumber`, `sumdamage`, `condensecrits`), `cancelmulti`, `showownernames`, `crafting`, `showblocks`, `showguards`, `showcritws`, `showrollinfo`
+- **Utilities:** `colortest`, `reload`, `unload`, `help`
 
 ## Installation
 
-1. Download or clone the repository.
-2. Place the STFUmod folder in your Windower `addons` directory.
-3. Ensure the addon directory structure is preserved.
-4. Load STFUmod through Windower.
+1. Clone or copy `stfumod` into your Windower 4 `addons/` directory.
+2. Make sure upstream `battlemod` is unloaded so both addons don't fight over the battle log.
+3. Adjust `data/settings.xml`, `data/colors.xml`, and `data/filters/filters-<JOB>.xml` as needed.
+4. Load with `//lua load stfumod` (or `//stfu reload` after editing XML files).
 
-Once installed, configure the addon using its supplied settings and filter files.
+## File Layout
 
-## Configuration
-
-STFUmod is designed to be configurable.
-
-The supplied configuration files allow players to customise their battle-log experience rather than being locked into a single preset.
-
-When modifying configuration files:
-
-- Keep a backup of your original settings.
-- Make small changes and test them in-game.
-- Use the supplied presets as a starting point.
-- Adjust filters to suit your job and personal preferences.
-
-Job-specific configurations are intended to make switching between jobs less cumbersome while retaining the ability to customise individual setups.
-
-## Compatibility
-
-- **Game:** Final Fantasy XI
-- **Loader:** Windower 4
-- **Base addon:** Battlemod
-
-STFUmod is a modified Battlemod implementation. It is intended for use within the Windower addon environment.
+- `stfumod.lua` — Main entry point, `//stfu` commands, `0x029`/`0x030`/`0x06F` handling, and `0x076` party debuff alerts
+- `parse_action_packet.lua` — Action packet parsing, condensation, WS miss & Quick Draw callouts, `show_ws` handling
+- `generic_helpers.lua` — Filter checks (`show_sc`, other-Trust suppression), formatting, and pluralization helpers
+- `statics.lua` — Message tables, default settings/colors/filters, and fallback `default_filter_table`
+- `data/` — `settings.xml`, `colors.xml`, and `filters/` (`filters.xml` + per-job XML presets)
+- `battlemod.lua` — Reference copy of the upstream Battlemod entry point
 
 ## Credits
 
-STFUmod is based on Battlemod, originally developed by Byrth.
-
-Thanks to the original Battlemod contributors for creating the foundation this project builds upon.
-
-Additional modifications, filters and job presets are maintained as part of STFUmod.
+- Based on Windower's **Battlemod** (Byrth, SnickySnacks, Kenshi).
+- STFUmod changes and job presets by **Ulli** (`pochte`).
 
 ## Project
 

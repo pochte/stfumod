@@ -331,6 +331,8 @@ default_filters = [[
             <readies>false</readies>
             <casting>false</casting>
             <all>false</all>
+            <show_sc>false</show_sc>
+            <show_ws>false</show_ws>
             <target>false</target>
         </alliance>
         <others> <!-- Some guy nearby is doing something -->
@@ -607,7 +609,7 @@ default_filters = [[
 
 default_filter_table = {me={melee=false,ranged=false,damage=false,healing=false,misses=false,items=false,uses=false,readies=false,casting=false,all=false,target=true},
 party={melee=false,ranged=false,damage=false,healing=false,misses=false,items=false,uses=false,readies=false,casting=false,all=false,target=false},
-alliance={melee=false,ranged=false,damage=false,healing=false,misses=false,items=false,uses=false,readies=false,casting=false,all=false,target=false},
+alliance={melee=false,ranged=false,damage=false,healing=false,misses=false,items=false,uses=false,readies=false,casting=false,all=false,show_sc=false,show_ws=false,target=false},
 others={melee=false,ranged=false,damage=false,healing=false,misses=false,items=false,uses=false,readies=false,casting=false,all=false,target=false},
 my_pet={melee=false,ranged=false,damage=false,healing=false,misses=false,readies=false,casting=false,all=false,target=false},
 my_fellow={melee=false,ranged=false,damage=false,healing=false,misses=false,readies=false,casting=false,all=false,target=false},
